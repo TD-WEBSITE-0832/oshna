@@ -1,0 +1,866 @@
+:root {
+    --primary-text: #e0e0e0;
+    --light-bg: #1e1e1e; /* For message section */
+    --light-bg-body: #121212;
+    --accent-color: #c9364a; /* Heart red */
+    --white: #ffffff;
+    --btn-border: #555555;
+    --btn-text: #e0e0e0;
+    --title-color: #ffffff;
+    --para-color: #b0b0b0;
+    --day-header: #808080;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--light-bg-body);
+    color: var(--primary-text);
+    overflow-x: hidden;
+}
+
+/* Header */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.icon-btn.playing {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.lang-switch {
+    display: flex;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 3px;
+    transition: all 0.3s;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.lang-btn.active {
+    background: var(--white);
+    color: var(--primary-text);
+}
+
+/* Scrolled Header */
+.app-header.scrolled {
+    padding: 10px 25px;
+}
+.app-header.scrolled .icon-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+}
+.app-header.scrolled .lang-switch {
+    background: #1e1e1e;
+    border: 1px solid var(--accent-color);
+}
+.app-header.scrolled .lang-btn {
+    color: var(--primary-text);
+}
+.app-header.scrolled .lang-btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Intro Screen */
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./Img/360_F_1929373728_Xyt5MGFO12joWPH3bEvoD6oKFOMV5oOw.jpg') center/cover no-repeat;
+    background-color: #1a1a1a;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease;
+    transform-origin: top;
+}
+
+.intro-screen.slide-up {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.intro-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.vertical-line {
+    width: 1px;
+    height: 100px;
+    background-color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 15px;
+}
+
+.heart-icon {
+    font-size: 1.2rem;
+}
+
+.intro-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+}
+
+.lock-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lock-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.lock-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.lock-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+/* Main Content */
+.main-content {
+    width: 100%;
+}
+
+.main-content.hidden {
+    display: none;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 50px;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,1) 100%);
+    z-index: -1;
+}
+
+.couple-names {
+    font-family: 'Cinzel', serif;
+    color: white;
+    font-size: 2.2rem;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.scroll-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+.vertical-line-small {
+    width: 1px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 15px;
+}
+
+.scroll-down p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.scroll-down i {
+    font-size: 0.8rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(5px); }
+    60% { transform: translateY(3px); }
+}
+
+/* Message Section */
+.message-section {
+    background-color: var(--light-bg);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.message-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--title-color);
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.message-para {
+    font-size: 1.0rem;           /* Biroz kattalashtirdim - o‘qish qulayroq */
+    color: var(--para-color);
+    line-height: 1.75;            /* Matn yanada nafis va o‘qilishi oson bo‘ldi */
+    margin-bottom: 28px;
+    font-weight: 400;             /* normal → 400 (eng yaxshi ko‘rinish) */
+    font-family: "Footlight MT Light", serif;
+    letter-spacing: 0.4px;        /* Harflar orasini biroz ochdim - juda chiroyli ko‘rinadi */
+    text-align: justify;          /* Matn to‘g‘ri va chiroyli joylashadi */
+}
+
+/* Calendar Section */
+.calendar-section {
+    background-color: var(--light-bg);
+    padding: 20px 20px 60px;
+    text-align: center;
+}
+
+.calendar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--title-color);
+    margin-bottom: 30px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.calendar {
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 20px;
+    font-size: 0.75rem;
+    color: var(--day-header);
+    font-weight: 500;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px 5px;
+    font-size: 1rem;
+    color: var(--title-color);
+}
+
+.days-grid span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 35px;
+    position: relative;
+    z-index: 1;
+    color: #ffd700;
+}
+
+.highlight-date {
+    color: white !important;
+}
+
+.highlight-date b {
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+.bg-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%);
+    font-size: 2rem;
+    color: var(--accent-color);
+    z-index: -1;
+}
+
+/* Venue Section */
+.venue-section {
+    background-color: var(--light-bg);
+    padding: 0 20px 60px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.building-ill {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 30px;
+}
+
+.venue-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--title-color);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.venue-subtitle {
+    font-size: 0.9rem;
+    color: var(--title-color);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.venue-address {
+    font-size: 0.9rem;
+    color: var(--para-color);
+    line-height: 1.5;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.map-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 60px;
+}
+
+.map-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--btn-border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--btn-text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.map-btn:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.footer-note {
+    opacity: 0.3;
+}
+
+.toyona {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.names-faded {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.domain-link {
+    font-size: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+/* Responsiveness */
+@media (min-width: 768px) {
+    .intro-title { font-size: 4rem; }
+    .hero-section { height: 100vh; }
+    .map-buttons {
+        flex-direction: row;
+        max-width: 500px;
+    }
+    .message-title { font-size: 2.5rem; }
+    .message-para { font-size: 1.1rem; }
+}
+/* To'yona Section Style - Yangilangan Premium Dizayn */
+.card-section {
+    padding: 60px 20px;
+    background-color: var(--light-bg); /* Asosiy qora fonga moslash */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fon uchun nafis naqsh (Pattern) */
+.card-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+.toyona-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    color: #d4af37; /* Oltin rang */
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.toyona-desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--para-color);
+    margin-bottom: 35px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Karta dizayni */
+.payment-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+    width: 100%;
+    max-width: 340px;
+    height: 200px;
+    border-radius: 20px;
+    margin: 0 auto;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    color: white;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Nozik oltin hoshiya */
+    transition: transform 0.3s ease;
+}
+
+.payment-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-chip {
+    width: 45px;
+    height: 35px;
+    background: linear-gradient(135deg, #f1c40f, #d4af37);
+    border-radius: 6px;
+    position: relative;
+}
+
+/* Chip ichidagi chiziqlar */
+.card-chip::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(0,0,0,0.1) 11px);
+}
+
+.card-number {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.card-holder .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 4px;
+}
+
+.card-holder .name {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #e0e0e0;
+}
+
+.card-brand {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: rgba(255,255,255,0.8);
+}
+
+/* Nusxa olish tugmasi */
+.copy-btn {
+    margin-top: 30px;
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    background: #d4af37;
+    color: #121212;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.copy-btn:active {
+    transform: scale(0.95);
+}
+:root {
+    --bg-dark: #121212;
+    --accent: #d4a373; /* Tilla rang */
+    --text-white: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+}
+
+.hidden { display: none; }
+
+/* Timer Section Dizayni */
+.timer-section {
+    padding: 80px 20px;
+    background: linear-gradient(to top, #000, #121212);
+}
+
+.timer-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.time-box span {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    display: block;
+    text-shadow: 0 0 10px rgba(212, 163, 115, 0.5);
+}
+
+.time-box p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.time-separator {
+    font-size: 2rem;
+    color: var(--accent);
+    padding-bottom: 30px;
+}
+
+.timer-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.rings-icon img {
+    width: 150px;
+    margin: 40px 0;
+    filter: sepia(1) saturate(5) hue-rotate(350deg) brightness(0.8);
+}
+
+.footer-note {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-top: 50px;
+    opacity: 0.6;
+}
+/* Taymer bo'limi */
+.timer-section {
+    position: relative;
+    padding: 80px 20px;
+    text-align: center;
+    color: #fff; 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+
+    /* Oq fon olib tashlandi, endi u shaffof */
+    background: transparent; 
+    z-index: 1;
+}
+
+/* Fon effekti uchun qatlam */
+.timer-section::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%; /* Nurlar kengroq yoyilishi uchun */
+    height: 150%;
+    
+    /* Pushti va Sariq nurlar aralashmasi */
+    /* Bu gradient markazda pushti, chetroqda sariq nurni hosil qiladi */
+    background: radial-gradient(circle, 
+        rgba(255, 20, 147, 0.5) 0%, 
+        rgba(255, 215, 0, 0.3) 40%, 
+        transparent 70%);
+    
+    filter: blur(100px); /* Nurlar cheti ko'rinmasligi uchun kuchli blur */
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    
+    /* Animatsiya: doimiy yonib-o'chish va rang o'zgarishi */
+    animation: glow-breathe 5s infinite ease-in-out;
+}
+
+/* Ikkinchi nur qatlami (effektni boyitish uchun) */
+.timer-section::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, 
+        rgba(255, 215, 0, 0.4) 0%, 
+        rgba(255, 20, 147, 0.2) 50%, 
+        transparent 80%);
+    filter: blur(120px);
+    z-index: -2;
+    transform: translate(-50%, -50%);
+    animation: glow-breathe 7s infinite ease-in-out reverse; /* Teskari yo'nalishda */
+}
+
+/* Nafas oluvchi (yonib-o'chuvchi) nur animatsiyasi */
+@keyframes glow-breathe {
+    0%, 100% {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.2);
+        /* Ranglar intensivligi o'zgarishi */
+    }
+}
+.sakura-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+
+
+/* Asosiy animatsiya va stillar yuqorida bir marta yoziladi */
+.petal {
+  position: absolute;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  width: 12px;
+  height: 14px;
+  top: -20px;
+  opacity: 0;
+  animation: fall linear infinite, glow ease-in-out infinite;
+}
+
+/* Har biriga alohida xususiyatlarni bir joyga jamlaymiz */
+.petal:nth-child(1)  { left: 5%;  animation-duration: 7s, 3s;   animation-delay: 0s;   background-color: #ffd700; }
+.petal:nth-child(2)  { left: 15%; animation-duration: 10s, 4s;  animation-delay: 2s;   background-color: #ff4500; }
+.petal:nth-child(3)  { left: 25%; animation-duration: 8s, 2.5s; animation-delay: 5s;   background-color: #ffdb58; }
+.petal:nth-child(4)  { left: 35%; animation-duration: 12s, 5s;  animation-delay: 1s;   background-color: #ffa500; }
+.petal:nth-child(5)  { left: 45%; animation-duration: 9s, 3.5s; animation-delay: 3s;   background-color: #ff6347; }
+.petal:nth-child(6)  { left: 55%; animation-duration: 11s, 4.5s;animation-delay: 6s;   background-color: #ffd700; }
+.petal:nth-child(7)  { left: 65%; animation-duration: 8s, 3s;   animation-delay: 0.5s; background-color: #ff4500; }
+.petal:nth-child(8)  { left: 75%; animation-duration: 13s, 4s;  animation-delay: 4s;   background-color: #ffdb58; }
+.petal:nth-child(9)  { left: 85%; animation-duration: 7s, 2s;   animation-delay: 2.5s; background-color: #ffa500; }
+.petal:nth-child(10) { left: 95%; animation-duration: 10s, 3.5s;animation-delay: 7s;   background-color: #ff6347; }
+.petal:nth-child(11) { left: 10%; animation-duration: 9s, 3s;   animation-delay: 1.5s; background-color: #ffd700; }
+.petal:nth-child(12) { left: 20%; animation-duration: 11s, 4s;  animation-delay: 4.5s; background-color: #ff4500; }
+.petal:nth-child(13) { left: 30%; animation-duration: 8s, 2s;   animation-delay: 8s;   background-color: #ffdb58; }
+.petal:nth-child(14) { left: 40%; animation-duration: 12s, 5s;  animation-delay: 0.2s; background-color: #ffa500; }
+.petal:nth-child(15) { left: 50%; animation-duration: 10s, 3s;  animation-delay: 3.5s; background-color: #ff6347; }
+.petal:nth-child(16) { left: 60%; animation-duration: 7s, 2.5s; animation-delay: 5.5s; background-color: #ffd700; }
+.petal:nth-child(17) { left: 70%; animation-duration: 13s, 4s;  animation-delay: 1.2s; background-color: #ff4500; }
+.petal:nth-child(18) { left: 80%; animation-duration: 9s, 3.5s; animation-delay: 6.5s; background-color: #ffdb58; }
+.petal:nth-child(19) { left: 90%; animation-duration: 11s, 4.5s;animation-delay: 2.2s; background-color: #ffa500; }
+.petal:nth-child(20) { left: 2%;  animation-duration: 8s, 3s;   animation-delay: 4s;   background-color: #ff6347; }
+
+/* 1-animatsiya: Tushish va o'ngga uchish */
+@keyframes fall {
+  0% {
+    top: -10%;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    top: 110%;
+    transform: translateX(300px) rotate(360deg);
+  }
+}
+
+/* 2-animatsiya: Yonib-o'chish (Glow) */
+@keyframes glow {
+  0%, 100% {
+    opacity: 0.3;
+    filter: brightness(1);
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    opacity: 0.9;
+    filter: brightness(1.5); /* Rangni yanada yorqinroq qiladi */
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8); /* Atrofida nur taratadi */
+  }
+}
+.guest-name{
+    text-align: center;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 25px;
+    line-height: 1.7;
+    font-family: 'Cinzel', serif;
+}
+
+.guest-name span{
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.message-para{
+    text-align: center;
+    line-height: 1.8;
+}
+
+#guestName {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-style: italic;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    margin: 25px 0;
+}

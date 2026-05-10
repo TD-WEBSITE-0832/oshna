@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S & D | Wedding day</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="icon" href="Img/254acaf6-7aa2-4633-804a-e04f9af9cc86-Picsart-BackgroundRemover.png">
+</head>
+<body>
+
+    <!-- Shaftoli gullari effekti -->
+    <div class="sakura-container">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    </div>
+
+    <header class="app-header">
+        <button id="musicToggle" class="icon-btn">
+            <i class="fas fa-music"></i>
+        </button>
+        <div class="lang-switch">
+            <button class="lang-btn" onclick="changeLang('ru', this)">RU</button>
+            <button class="lang-btn active" onclick="changeLang('uz', this)">UZ</button>
+        </div>
+    </header>
+
+    <!-- Intro Lock Screen -->
+    <div id="introScreen" class="intro-screen">
+        <div class="intro-content">
+            <div class="intro-top">
+                <div class="vertical-line"></div>
+                <i class="fas fa-heart heart-icon"></i>
+            </div>
+            <h1 class="intro-title" data-key="introTitle">SIZGA<br>TAKLIFNOMA<br>KELDI</h1>
+            <div class="lock-container">
+                <button id="unlockBtn" class="lock-btn">
+                    <i class="fas fa-lock"></i>
+                </button>
+                <p class="lock-text" data-key="lockText">Qulfchani bosib,<br>taklifnomani oching</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content hidden">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Couple" class="hero-bg">
+            <div class="hero-content">
+                <h1 class="couple-names">Samandar<br>&<br>Durdona</h1>
+                <div class="scroll-down" id="scrollDownBtn">
+                    <div class="vertical-line-small"></div>
+                    <p data-key="scrollDown">PASTGA SURING</p>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Section -->
+        <section class="message-section" id="messageSection">
+            <p class="guest-name">
+                <span data-key="greeting">Assalomu alaykum,</span><br>
+                <span id="guestName">Kursdoshlar</span>
+            </p>
+
+            
+
+            <div class="invitation-text-box">
+                <!-- YANGI MATNLAR -->
+                <p class="message-para" style="font-style: italic; color: #b8860b;" data-key="quote1">
+                    Sevgi — faqat qalb his qiladigan tuyg‘u emas, <br>
+                    u Alloh roziligi uchun boshlangan eng go‘zal safardir.
+                </p>
+                
+                <p class="message-para" style="font-style: italic; color: #b8860b; margin-bottom: 25px;" data-key="quote2">
+                    Biz muhabbatni emas, <br>
+                    muhabbat orqali Jannatga eltuvchi yo‘lni tanladik.
+                </p>
+
+                <p class="message-para" data-key="mainInvite">
+                    Hayotimizning eng unutilmas oqshomida <br>
+                    aziz mehmonimiz bo‘lishingizni istaymiz.
+                </p>
+
+                
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section class="calendar-section">
+            <h2 class="calendar-title" data-key="calendarTitle">Iyun 2026</h2>
+            <div class="calendar">
+                <div class="days-header" data-key="daysHeader">
+                    <span>DU</span><span>SE</span><span>CHOR</span><span>PAY</span><span>JU</span><span>SHA</span><span>YA</span>
+                </div>
+                <div class="days-grid">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                    <span>8</span><span>9</span><span class="highlight-date"><i class="fas fa-heart bg-heart"></i>10</span>
+                    <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+                    <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+                    <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venue Section -->
+        <section class="venue-section">
+            <div class="building-ill">
+                <img src="Img/ili.png" alt="Building Illustration" style="width:100%; max-width:500px;">
+            </div>
+            <h2 class="venue-title" data-key="venueTitle">To'y manzili</h2>
+            <p class="venue-subtitle" data-key="venueName">"SERENADA"<br>TO'YXONASI</p>
+            <p class="venue-address" data-key="venueAddress">Manzil: Termiz shahar, soat kechki 6:00 ga.</p>
+            
+            <div class="map-buttons">
+                <a href="https://yandex.uz/maps/org/179359583590/" class="map-btn" data-key="yandexMap">YANDEX XARITASI</a>
+                <a href="https://maps.app.goo.gl/ub7GnnbttJ4bVsfL8" class="map-btn" data-key="googleMap">GOOGLE MAPS</a>
+            </div>
+
+           
+        </section>
+
+        <!-- To'yona Section -->
+        <section class="card-section">
+            <div class="card-container">
+                <h2 class="toyona-title" data-key="toyonaMain">TO'YONA UCHUN</h2>
+                <p class="toyona-desc" data-key="toyonaDesc">Agar siz yoshlarga pul ko'rinishida sovg'a bermoqchi bo'lsangiz, ushbu karta raqamidan foydalanishingiz mumkin:</p>
+                <div class="payment-card">
+                    <div class="card-chip"></div>
+                    <div class="card-number" id="cardNumber">9860 1901 0923 9243</div>
+                    <div class="card-holder">
+                        <span class="label" data-key="cardHolderLabel">EGA:</span>
+                        <span class="name">Samandar Qurbonov</span>
+                    </div>
+                </div>
+                <button class="copy-btn" onclick="copyCardNumber()" id="copyBtn">
+                    <i class="fas fa-copy"></i> <span data-key="copyText">Kartani nusxalash</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section class="timer-section">
+            <h2 class="timer-title" data-key="timerTitle">Har lahzani sanayapmiz</h2>
+            <div class="countdown-container">
+                <div class="time-box"><span id="days">00</span><p data-key="unitDay">KUN</p></div>
+                <div class="time-separator">:</div>
+                <div class="time-box"><span id="hours">00</span><p data-key="unitHour">SOAT</p></div>
+                <div class="time-separator">:</div>
+                <div class="time-box"><span id="minutes">00</span><p data-key="unitMin">DAQIQA</p></div>
+                <div class="time-separator">:</div>
+                <div class="time-box"><span id="seconds">00</span><p data-key="unitSec">SONIYA</p></div>
+            </div>
+            <p class="timer-subtitle" data-key="timerSubtitle">Sizni intiqlik bilan kutamiz.</p>
+            <div class="rings-icon">
+                <img src="Img/Gemini_Generated_Image_48qduo48qduo48qd-removebg-preview.png" alt="Rings" style="width: 300px;">
+            </div>
+        </section>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Img/1 Hour Wedding Day Background Music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const translations = {
+            uz: {
+                introTitle: "SIZGA<br>TAKLIFNOMA<br>KELDI",
+                lockText: "Qulfchani bosib,<br>taklifnomani oching",
+                scrollDown: "PASTGA SURING",
+                greeting: "Assalomu alaykum,",
+                quote1: "Sevgi — faqat qalb his qiladigan tuyg‘u emas, <br> u Alloh roziligi uchun boshlangan eng go‘zal safardir.",
+                quote2: "Biz muhabbatni emas, <br> muhabbat orqali Jannatga eltuvchi yo‘lni tanladik.",
+                mainInvite: "Hayotimizning eng unutilmas oqshomida <br> aziz mehmonimiz bo‘lishingizni istaymiz.",
+                respect: "Hurmat bilan:",
+                families: "Qudalar oilasi",
+                calendarTitle: "Iyun 2026",
+                daysHeader: "<span>DU</span><span>SE</span><span>CHOR</span><span>PAY</span><span>JU</span><span>SHA</span><span>YA</span>",
+                venueTitle: "To'y manzili",
+                venueName: '"SERENADA"<br>TO\'YXONASI',
+                venueAddress: "Manzil: Termiz shahar, soat kechki 6:00 ga.",
+                yandexMap: "YANDEX XARITASI",
+                googleMap: "GOOGLE MAPS",
+                inviters: "Taklif etuvchilar:",
+                toyonaMain: "TO'YONA UCHUN",
+                toyonaDesc: "Agar siz yoshlarga pul ko'rinishida sovg'a bermoqchi bo'lsangiz, ushbu karta raqamidan foydalanishingiz mumkin:",
+                cardHolderLabel: "EGA:",
+                copyText: "Kartani nusxalash",
+                timerTitle: "Har lahzani sanayapmiz",
+                timerSubtitle: "Sizni intiqlik bilan kutamiz.",
+                unitDay: "KUN", unitHour: "SOAT", unitMin: "DAQIQA", unitSec: "SONIYA"
+            },
+            ru: {
+                introTitle: "ВАМ<br>ПРИСЛАЛИ<br>ПРИГЛАШЕНИЕ",
+                lockText: "Нажмите на замок,<br>чтобы открыть",
+                scrollDown: "ЛИСТАЙТЕ ВНИЗ",
+                greeting: "Ассалому алайкум,",
+                quote1: "Любовь — это не просто чувство, которое ощущает сердце, <br> это прекрасное путешествие, начатое ради довольства Аллаха.",
+                quote2: "Мы выбрали не просто любовь, <br> а путь, ведущий в Рай через любовь.",
+                mainInvite: "Мы хотим, чтобы вы стали нашим дорогим гостем <br> в самый незабываемый вечер в нашей жизни.",
+                respect: "С уважением:",
+                families: "Семьи сватов",
+                calendarTitle: "Июнь 2026",
+                daysHeader: "<span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>",
+                venueTitle: "Место проведения",
+                venueName: 'РЕСТОРАН<br>"SERENADA"',
+                venueAddress: "Адрес: город Термез, в 18:00 вечера.",
+                yandexMap: "ЯНДЕКС КАРТЫ",
+                googleMap: "GOOGLE MAPS",
+                inviters: "Приглашают:",
+                toyonaMain: "ДЛЯ ПОДАРКОВ",
+                toyonaDesc: "Если вы хотите сделать подарок в денежной форме, вы можете использовать этот номер карты:",
+                cardHolderLabel: "ВЛАДЕЛЬЦУ:",
+                copyText: "Копировать номер",
+                timerTitle: "Считаем каждое мгновение",
+                timerSubtitle: "Ждем вас с нетерпением.",
+                unitDay: "ДЕНЬ", unitHour: "ЧАС", unitMin: "МИНУТ", unitSec: "СЕК"
+            }
+        };
+
+        function changeLang(lang, btn) {
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            localStorage.setItem('selectedLang', lang);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLang') || 'uz';
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.trim().toLowerCase() === savedLang) {
+                    changeLang(savedLang, btn);
+                }
+            });
+        });
+
+        function copyCardNumber() {
+            const cardNumber = document.getElementById('cardNumber').innerText;
+            navigator.clipboard.writeText(cardNumber).then(() => {
+                alert("Nusxalandi / Скопировано");
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
